@@ -1,73 +1,84 @@
-# Contribuer à mookoop
+# Contributing to mookoop
 
-Merci de votre intérêt pour **mookoop** ! Ce projet open-source vise à offrir aux développeurs du monde entier un studio gratuit, universel et sans dépendance cloud pour concevoir leurs captures d'écran et bannières Play Store et App Store.
+Thank you for your interest in **mookoop**! This open-source project provides developers and designers worldwide with a free, private, client-first studio to design official App Store screenshots and Google Play Feature Graphic banners without external cloud dependencies.
 
 ---
 
-## 🛠️ Démarrage Local
+## 🛠️ Local Development
 
-### Prérequis
-- **Node.js** >= 20.9.0 ou **Bun** >= 1.2
+### Prerequisites
+- **Node.js** >= 20.9.0 (or **Bun** >= 1.2)
 - **Git**
+- Google Chrome or Chromium (for Playwright e2e verification and motion rendering)
 
-### Installation
+### Setup
 ```bash
+# Clone the repository
 git clone https://github.com/Monde123/mookoop.git
 cd mookoop
-npm install   # ou bun install
-npm run dev   # ou bun dev
+
+# Install dependencies
+npm install   # or bun install
+
+# Start the local development server
+npm run dev   # or bun dev
 ```
-Ouvrez ensuite [http://localhost:3000](http://localhost:3000) dans votre navigateur.
+Open [http://localhost:3000](http://localhost:3000) in your browser to start editing.
 
 ---
 
-## 🧪 Tests & Validation
+## 🧪 Tests & Quality Gates
 
-Avant de soumettre une Pull Request, assurez-vous que toutes les vérifications passent :
+Before submitting a Pull Request, verify that all automated checks pass locally:
 
-1. **Vérification TypeScript** :
+1. **TypeScript Typecheck**:
    ```bash
    npm run typecheck
    ```
 
-2. **Compilation de production** :
+2. **Production Build**:
    ```bash
    npm run build
    ```
 
-3. **Tests de régression E2E** :
+3. **End-to-End Test Suite**:
    ```bash
    npm run test:e2e
    ```
 
 ---
 
-## 📝 Conventions de Commits
+## 📝 Commit Conventions
 
-Nous suivons la convention **Conventional Commits** :
-- `feat(...)`: Nouvelle fonctionnalité
-- `fix(...)`: Correction de bogue
-- `docs(...)`: Documentation
-- `refactor(...)`: Refactorisation sans modification de comportement
-- `test(...)`: Ajout ou mise à jour de tests
-- `chore(...)`: Maintenance ou configuration
+We follow the **Conventional Commits** specification:
+- `feat(...)`: A new user-facing feature or capability
+- `fix(...)`: A bug fix
+- `docs(...)`: Documentation updates or additions
+- `refactor(...)`: Code refactoring without behavioral changes
+- `test(...)`: Adding or updating test suites
+- `chore(...)`: Tooling, dependencies, or maintenance changes
 
-Exemples :
+Examples:
 ```bash
 feat(brand): add official vector logo and brand mark
 fix(export): resolve slide duplication in zip generation
+docs(readme): add interactive demo preview and badges
 ```
 
 ---
 
-## 🤝 Processus de Pull Request (PR)
+## 🤝 Pull Request (PR) Workflow
 
-1. Forkez le dépôt et créez une branche descriptive :
+1. Fork the repository and create a descriptive feature branch:
    ```bash
-   git checkout -b feature/ma-nouvelle-fonctionnalite
+   git checkout -b feature/your-feature-name
    ```
-2. Implémentez vos changements avec des commits atomiques.
-3. Validez `npm run typecheck` et `npm run build`.
-4. Ouvrez une Pull Request sur la branche `main` avec une description claire de vos ajouts ou correctifs.
+2. Implement your changes using clean, atomic commits.
+3. Validate `npm run typecheck` and `npm run build`.
+4. Open a Pull Request targeting the `main` branch with a clear summary of your enhancements or fixes.
 
-Merci de participer à l'écosystème open-source de **mookoop** !
+---
+
+## 📜 Licensing Notice
+
+By contributing to **mookoop**, you agree that your contributions will be licensed under the project's [PolyForm Noncommercial License 1.0.0](LICENSE.md), ensuring that end users retain full commercial freedom over their generated mockups while protecting the software from unauthorized commercial SaaS duplication.

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080">
+  <title>Mookoop Motion Demo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+    body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: radial-gradient(ellipse 90% 80% at 50% -20%, #1e293b, #090d16 70%, #030712 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #ffffff;
+      position: relative;
+    }
+    .bg-glow {
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 1500px;
+      height: 550px;
+      background: radial-gradient(ellipse at center, rgba(0, 136, 255, 0.2) 0%, rgba(99, 102, 241, 0.09) 50%, transparent 75%);
+      pointer-events: none;
+      filter: blur(70px);
+    }
+
+    #stage {
+      width: 1920px;
+      height: 1080px;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* macOS Browser Frame */
+    #browser {
+      width: 1640px;
+      height: 960px;
+      border-radius: 16px;
+      background: #0f1117;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 45px 120px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Browser Header */
+    #browser-header {
+      height: 44px;
+      background: #161922;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      position: relative;
+      z-index: 50;
+    }
+    .traffic-lights {
+      display: flex;
+      gap: 8px;
+    }
+    .traffic-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ff5f57; }
+    .dot-yellow { background: #febc2e; }
+    .dot-green { background: #28c840; }
+
+    .address-bar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 440px;
+      height: 26px;
+      background: #202433;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+    .address-bar svg {
+      width: 12px;
+      height: 12px;
+      fill: #38bdf8;
+    }
+
+    /* Viewport Stage */
+    #viewport {
+      flex: 1;
+      position: relative;
+      background: #0a0c10;
+      overflow: hidden;
+    }
+
+    #camera {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+
+    .screen-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0;
+      transition: opacity 0.2s ease-in-out;
+    }
+    .screen-img.active {
+      opacity: 1;
+    }
+
+    /* Interactive Elements Overlay */
+    #cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+      z-index: 80;
+      transform: translate(960px, 540px);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.6));
+      opacity: 0;
+    }
+
+    #ripple {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.6) 0%, rgba(56, 189, 248, 0) 70%);
+      border: 2px solid rgba(56, 189, 248, 0.9);
+      pointer-events: none;
+      z-index: 75;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+    }
+
+    #spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 200px, rgba(5, 7, 11, 0.7) 600px);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 60;
+    }
+
+    /* Lower-Third Callouts */
+    #caption-bar {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 25px rgba(56, 189, 248, 0.2);
+      border-radius: 999px;
+      padding: 12px 30px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      z-index: 90;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #caption-bar.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #caption-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #0088ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    #caption-text {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: #ffffff;
+    }
+    #caption-sub {
+      font-size: 13px;
+      font-weight: 500;
+      color: #94a3b8;
+      padding-left: 8px;
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Outro Splash */
+    #outro-card {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 9, 14, 0.95);
+      backdrop-filter: blur(28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      z-index: 100;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    #outro-card.visible {
+      opacity: 1;
+    }
+    .outro-logo {
+      width: 150px;
+      margin-bottom: 24px;
+      filter: drop-shadow(0 14px 35px rgba(0, 136, 255, 0.45));
+    }
+    .outro-title {
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .outro-desc {
+      font-size: 18px;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-bottom: 30px;
+    }
+    .outro-badges {
+      display: flex;
+      gap: 14px;
+    }
+    .outro-badge {
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 14px;
+      font-weight: 600;
+      color: #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div id="stage">
+    <div id="browser">
+      <div id="browser-header">
+        <div class="traffic-lights">
+          <div class="traffic-dot dot-red"></div>
+          <div class="traffic-dot dot-yellow"></div>
+          <div class="traffic-dot dot-green"></div>
+        </div>
+        <div id="address-text" class="address-bar">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          <span id="url-label">https://mookoop.studio</span>
+        </div>
+      </div>
+
+      <div id="viewport">
+        <div id="camera">
+          <img id="screen-01" class="screen-img active" src="../../public/demo/raw/real-01-landing-hero.png" alt="Real Landing Page" />
+          <img id="screen-02" class="screen-img" src="../../public/demo/raw/real-02-studio-iphone-novapay.png" alt="Real Studio iPhone Deck" />
+          <img id="screen-03" class="screen-img" src="../../public/demo/raw/real-03-studio-templates-modal.png" alt="Real Templates Modal" />
+          <img id="screen-04" class="screen-img" src="../../public/demo/raw/real-04-studio-pulseai-deck.png" alt="Real PulseAI Deck" />
+          <img id="screen-05" class="screen-img" src="../../public/demo/raw/real-05-studio-feature-graphic-3d.png" alt="Real Feature Graphic 3D" />
+          <img id="screen-06" class="screen-img" src="../../public/demo/raw/real-06-studio-inspector-alignment.png" alt="Real Inspector Alignment" />
+
+          <div id="spotlight"></div>
+        </div>
+
+        <div id="ripple"></div>
+
+        <div id="cursor">
+          <svg viewBox="0 0 28 28">
+            <path d="M3 2 L3 21 L9 15 L13 24 L16 23 L12 14 L20 14 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.8" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="caption-bar">
+    <div id="caption-icon">✦</div>
+    <div id="caption-text">Interactive Canvas Studio</div>
+    <div id="caption-sub">App Store & Google Play</div>
+  </div>
+
+  <div id="outro-card">
+    <img src="../../public/icon.svg" class="outro-logo" alt="mookoop logo" />
+    <div class="outro-title">mookoop.studio</div>
+    <div class="outro-desc">The open-source interactive canvas studio for App Store & Google Play visuals</div>
+    <div class="outro-badges">
+      <div class="outro-badge">100% Client-Side</div>
+      <div class="outro-badge">Opaque 24-bit PNG</div>
+      <div class="outro-badge">Free & Open Source</div>
+    </div>
+  </div>
+
+  <script>
+    function smoothstep(x) {
+      const t = Math.max(0, Math.min(1, x));
+      return t * t * (3 - 2 * t);
+    }
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    const cameraEl = document.getElementById("camera");
+    const cursorEl = document.getElementById("cursor");
+    const rippleEl = document.getElementById("ripple");
+    const spotlightEl = document.getElementById("spotlight");
+    const captionBar = document.getElementById("caption-bar");
+    const captionText = document.getElementById("caption-text");
+    const captionSub = document.getElementById("caption-sub");
+    const outroCard = document.getElementById("outro-card");
+    const urlLabel = document.getElementById("url-label");
+
+    const screens = {
+      1: document.getElementById("screen-01"),
+      2: document.getElementById("screen-02"),
+      3: document.getElementById("screen-03"),
+      4: document.getElementById("screen-04"),
+      5: document.getElementById("screen-05"),
+      6: document.getElementById("screen-06"),
+    };
+
+    function setActiveScreen(id) {
+      for (const [k, el] of Object.entries(screens)) {
+        if (parseInt(k) === id) {
+          el.classList.add("active");
+        } else {
+          el.classList.remove("active");
+        }
+      }
+    }
+
+    window.renderFrame = function(frameIndex) {
+      const f = frameIndex;
+
+      // 1. BEAT 1: Landing Page Hero & CTA (Frames 0 - 140 / 0.0s - 4.6s)
+      if (f < 140) {
+        setActiveScreen(1);
+        urlLabel.textContent = "https://mookoop.studio";
+        outroCard.classList.remove("visible");
+
+        // Gentle camera float in
+        const tCam = smoothstep(Math.min(1, f / 90));
+        const scale = lerp(1.0, 1.05, tCam);
+        cameraEl.style.transform = `scale(${scale})`;
+
+        // Cursor enters and glides to "Open Studio" CTA
+        if (f < 30) {
+          cursorEl.style.opacity = smoothstep(f / 30);
+          cursorEl.style.transform = `translate(1200px, 700px)`;
+        } else if (f < 100) {
+          const t = smoothstep((f - 30) / 60);
+          const cx = lerp(1200, 720, t);
+          const cy = lerp(700, 480, t);
+          cursorEl.style.opacity = 1;
+          cursorEl.style.transform = `translate(${cx}px, ${cy}px)`;
+        } else {
+          cursorEl.style.transform = `translate(720px, 480px)`;
+          // Ripple on button click at frame 105
+          if (f >= 105 && f < 135) {
+            const rProg = (f - 105) / 30;
+            rippleEl.style.left = `720px`;
+            rippleEl.style.top = `480px`;
+            rippleEl.style.width = `${rProg * 60}px`;
+            rippleEl.style.height = `${rProg * 60}px`;
+            rippleEl.style.opacity = `${1 - rProg}`;
+          } else {
+            rippleEl.style.opacity = 0;
+          }
+        }
+
+        if (f >= 20 && f < 130) {
+          captionBar.classList.add("visible");
+          captionText.textContent = "Mookoop Studio";
+          captionSub.textContent = "100% Client-Side • Zero Sign-Up Required";
+        } else {
+          captionBar.classList.remove("visible");
+        }
+      }
+
+      // 2. BEAT 2: Connected Multi-Screen iPhone Canvas (Frames 140 - 300 / 4.6s - 10.0s)
+      else if (f < 300) {
+        setActiveScreen(2);
+        urlLabel.textContent = "https://mookoop.studio/studio";
+
+        // Ken Burns zoom into the continuous canvas
+        const tCam = smoothstep(Math.min(1, (f - 140) / 60));
+        const scale = lerp(1.04, 1.35, tCam);
+        cameraEl.style.transformOrigin = `48% 50%`;
+        cameraEl.style.transform = `scale(${scale})`;
+
+        // Pan horizontally across the screens
+        const tPan = smoothstep(Math.min(1, (f - 170) / 100));
+        const panX = lerp(0, -60, tPan);
+        cameraEl.style.transform += ` translateX(${panX}px)`;
+
+        // Cursor highlights Dynamic Island & Bezels
+        const tCur = smoothstep(Math.min(1, (f - 180) / 70));
+        const cx = lerp(720, 520, tCur);
+        const cy = lerp(480, 420, tCur);
+        cursorEl.style.transform = `translate(${cx}px, ${cy}px)`;
+        cursorEl.style.opacity = 1;
+        rippleEl.style.opacity = 0;
+        spotlightEl.style.opacity = 0;
+
+        if (f >= 160 && f < 290) {
+          captionBar.classList.add("visible");
+          captionText.textContent = "Continuous Connected Multi-Screen Canvas";
+          captionSub.textContent = "Real Apple Bezels & Dynamic Island";
+        } else {
+          captionBar.classList.remove("visible");
+        }
+      }
+
+      // 3. BEAT 3: 1-Click Turnkey Templates (Frames 300 - 460 / 10.0s - 15.3s)
+      else if (f < 460) {
+        if (f < 380) {
+          // Templates catalog modal open
+          setActiveScreen(3);
+          const tCam = smoothstep(Math.min(1, (f - 300) / 40));
+          const scale = lerp(1.3, 1.25, tCam);
+          cameraEl.style.transformOrigin = `50% 45%`;
+          cameraEl.style.transform = `scale(${scale})`;
+
+          // Cursor hovers PulseAI card (x: 950, y: 320)
+          const tCur = smoothstep(Math.min(1, (f - 310) / 45));
+          const cx = lerp(130, 950, tCur);
+          const cy = lerp(38, 320, tCur);
+          cursorEl.style.transform = `translate(${cx}px, ${cy}px)`;
+
+          // Click ripple on Apply button at frame 360
+          if (f >= 360 && f < 380) {
+            const rProg = (f - 360) / 20;
+            rippleEl.style.left = `950px`;
+            rippleEl.style.top = `320px`;
+            rippleEl.style.width = `${rProg * 55}px`;
+            rippleEl.style.height = `${rProg * 55}px`;
+            rippleEl.style.opacity = `${1 - rProg}`;
+          } else {
+            rippleEl.style.opacity = 0;
+          }
+          spotlightEl.style.opacity = 0.35;
+        } else {
+          // Dynamic update: PulseAI clean slate design!
+          setActiveScreen(4);
+          const tCam = smoothstep((f - 380) / 80);
+          const scale = lerp(1.25, 1.15, tCam);
+          cameraEl.style.transformOrigin = `45% 50%`;
+          cameraEl.style.transform = `scale(${scale})`;
+          cursorEl.style.opacity = 0;
+          rippleEl.style.opacity = 0;
+          spotlightEl.style.opacity = 0;
+        }
+
+        if (f >= 310 && f < 450) {
+          captionBar.classList.add("visible");
+          captionText.textContent = "6 Turnkey Templates (Fintech, AI, Food, Social)";
+          captionSub.textContent = "1-Click Instant Load";
+        } else {
+          captionBar.classList.remove("visible");
+        }
+      }
+
+      // 4. BEAT 4: Google Play Feature Graphic with 3D Tilt (Frames 460 - 620 / 15.3s - 20.6s)
+      else if (f < 620) {
+        setActiveScreen(5);
+
+        // Zoom into 1024x500 banner & 3D perspective phone
+        const tCam = smoothstep(Math.min(1, (f - 460) / 50));
+        const scale = lerp(1.1, 1.42, tCam);
+        cameraEl.style.transformOrigin = `45% 52%`;
+        cameraEl.style.transform = `scale(${scale})`;
+
+        // Cursor glides to the 3D tilt slider in inspector
+        const tCur = smoothstep(Math.min(1, (f - 470) / 50));
+        const cx = lerp(600, 1450, tCur);
+        const cy = lerp(450, 560, tCur);
+        cursorEl.style.opacity = 1;
+        cursorEl.style.transform = `translate(${cx}px, ${cy}px)`;
+
+        // Drag ripple
+        if (f >= 530 && f < 570) {
+          const rProg = (f - 530) / 40;
+          rippleEl.style.left = `1450px`;
+          rippleEl.style.top = `560px`;
+          rippleEl.style.width = `${20 + rProg * 45}px`;
+          rippleEl.style.height = `${20 + rProg * 45}px`;
+          rippleEl.style.opacity = `${0.8 - rProg * 0.8}`;
+        } else {
+          rippleEl.style.opacity = 0;
+        }
+
+        spotlightEl.style.opacity = 0.25;
+
+        if (f >= 470 && f < 610) {
+          captionBar.classList.add("visible");
+          captionText.textContent = "Google Play Feature Graphic (1024×500) Suite";
+          captionSub.textContent = "Interactive 3D Perspective Tilt";
+        } else {
+          captionBar.classList.remove("visible");
+        }
+      }
+
+      // 5. BEAT 5: Typography, Alignment & 1-Click Export (Frames 620 - 760 / 20.6s - 25.3s)
+      else if (f < 760) {
+        setActiveScreen(6);
+
+        // Zoom to inspector alignment and top export button
+        const tCam = smoothstep(Math.min(1, (f - 620) / 45));
+        const scale = lerp(1.2, 1.48, tCam);
+        cameraEl.style.transformOrigin = `85% 35%`;
+        cameraEl.style.transform = `scale(${scale})`;
+
+        // Cursor moves to Export bundle button (x: 1480, y: 38)
+        let cx = 1420, cy = 480;
+        if (f > 670) {
+          const tExport = smoothstep((f - 670) / 45);
+          cx = lerp(1420, 1500, tExport);
+          cy = lerp(480, 38, tExport);
+        }
+        cursorEl.style.transform = `translate(${cx}px, ${cy}px)`;
+
+        // Ripple clicks
+        if (f >= 650 && f < 670) {
+          const rProg = (f - 650) / 20;
+          rippleEl.style.left = `1420px`;
+          rippleEl.style.top = `480px`;
+          rippleEl.style.width = `${rProg * 45}px`;
+          rippleEl.style.height = `${rProg * 45}px`;
+          rippleEl.style.opacity = `${1 - rProg}`;
+        } else if (f >= 720 && f < 750) {
+          const rProg = (f - 720) / 30;
+          rippleEl.style.left = `1500px`;
+          rippleEl.style.top = `38px`;
+          rippleEl.style.width = `${rProg * 70}px`;
+          rippleEl.style.height = `${rProg * 70}px`;
+          rippleEl.style.opacity = `${1 - rProg}`;
+        } else {
+          rippleEl.style.opacity = 0;
+        }
+
+        spotlightEl.style.opacity = 0;
+
+        if (f >= 630 && f < 750) {
+          captionBar.classList.add("visible");
+          captionText.textContent = "Universal Text Alignment & Instant ZIP Export";
+          captionSub.textContent = "Opaque 24-bit RGB • 0% Alpha";
+        } else {
+          captionBar.classList.remove("visible");
+        }
+      }
+
+      // 6. BEAT 6: Outro (Frames 760 - 850 / 25.3s - 28.3s)
+      else {
+        captionBar.classList.remove("visible");
+        cursorEl.style.opacity = 0;
+        rippleEl.style.opacity = 0;
+        spotlightEl.style.opacity = 0;
+        outroCard.classList.add("visible");
+        cameraEl.style.transform = `scale(1)`;
+      }
+    };
+
+    window.onload = () => {
+      let frame = 0;
+      function step() {
+        window.renderFrame(frame);
+        frame = (frame + 1) % 850;
+        requestAnimationFrame(step);
+      }
+      step();
+    };
+  </script>
+</body>
+</html>

@@ -10,7 +10,7 @@ mookoop (https://mookoop.studio) is a free web-based design tool built for mobil
 - **Google Play Feature Graphic (1024x500)**: Interactive 3D tilt, device repositioning, custom scaling, and badges.
 - **Opaque 24-bit PNG Export**: Guaranteed zero alpha channel to strictly adhere to App Store Connect and Google Play Console upload requirements.
 - **100% Client-Side Privacy**: Renders directly in the browser using HTML5 Canvas. No server-side storage of user images.
-- **Open Source**: MIT licensed Next.js application.
+- **Open Source**: PolyForm Noncommercial 1.0.0 licensed Next.js application.
 
 ## Core URLs
 - Homepage: https://mookoop.studio

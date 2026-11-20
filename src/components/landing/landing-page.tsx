@@ -477,7 +477,7 @@ export function LandingPage({ onOpenStudio }: LandingPageProps) {
               {t.footer.repo}
             </a>
             <a
-              href="https://github.com/Monde123/mookoop/blob/main/LICENSE"
+              href="https://github.com/Monde123/mookoop/blob/main/LICENSE.md"
               target="_blank"
               rel="noreferrer"
               className="hover:text-[#0088ff] transition-colors"

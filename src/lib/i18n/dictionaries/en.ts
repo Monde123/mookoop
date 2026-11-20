@@ -204,7 +204,7 @@ export const en: Translations = {
   footer: {
     tagline: "Free mockup studio for app stores",
     repo: "GitHub repository",
-    license: "CC BY-NC 4.0 license",
+    license: "PolyForm Noncommercial License",
     zeroCloud: "No server required",
   },
   studio: {

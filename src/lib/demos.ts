@@ -25,9 +25,9 @@ export const DEMO_PRESETS: DemoPreset[] = [
   {
     id: "novapay",
     name: "NovaPay",
-    category: "Fintech & Sécurité",
-    badge: "Populaire",
-    description: "Ambiance premium et contrastée pour banques en ligne, cartes virtuelles et finance mondiale.",
+    category: "Fintech & Security",
+    badge: "Popular",
+    description: "High-contrast premium aesthetic for digital banking, virtual cards, and global fintech.",
     themeId: "obsidian-dark",
     screenshot: "/screenshots/demos/novapay.png",
     state: {
@@ -37,7 +37,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
       fontId: "template-default",
       connectedCanvas: true,
       locales: ["en", "fr"],
-      locale: "fr",
+      locale: "en",
       device: "iphone",
       orientation: "portrait",
       slidesByDevice: {
@@ -117,13 +117,13 @@ export const DEMO_PRESETS: DemoPreset[] = [
     },
   },
 
-  // 2. PulseAI (IA & Productivité)
+  // 2. PulseAI (AI & Productivity)
   {
     id: "pulseai",
     name: "PulseAI",
-    category: "Productivité & IA",
-    badge: "IA Pro",
-    description: "Studio épuré et moderne pour applications SaaS, copilotes IA et assistants de productivité.",
+    category: "Productivity & AI",
+    badge: "AI Pro",
+    description: "Clean, modern studio for SaaS applications, AI copilots, and productivity tools.",
     themeId: "minimal-slate",
     screenshot: "/screenshots/demos/pulseai.png",
     state: {
@@ -133,7 +133,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
       fontId: "template-default",
       connectedCanvas: true,
       locales: ["en", "fr"],
-      locale: "fr",
+      locale: "en",
       device: "iphone",
       orientation: "portrait",
       slidesByDevice: {
@@ -206,13 +206,13 @@ export const DEMO_PRESETS: DemoPreset[] = [
     },
   },
 
-  // 3. NomNom (Food Delivery & Gourmand)
+  // 3. NomNom (Food Delivery & Gourmet)
   {
     id: "nomnom",
     name: "NomNom",
-    category: "Food & Livraison",
-    badge: "Gourmand",
-    description: "Palette chaleureuse et appétissante pour la livraison de repas, recettes et restaurants.",
+    category: "Food & Delivery",
+    badge: "Gourmet",
+    description: "Warm, appetizing palette tailored for food delivery, gourmet recipes, and restaurants.",
     themeId: "warm-editorial",
     screenshot: "/screenshots/demos/nomnom.png",
     state: {
@@ -222,7 +222,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
       fontId: "template-default",
       connectedCanvas: true,
       locales: ["en", "fr"],
-      locale: "fr",
+      locale: "en",
       device: "android",
       orientation: "portrait",
       slidesByDevice: {
@@ -279,13 +279,13 @@ export const DEMO_PRESETS: DemoPreset[] = [
     },
   },
 
-  // 4. Sphere (Réseaux Sociaux & Créateurs)
+  // 4. Sphere (Social & Creators)
   {
     id: "sphere",
     name: "Sphere",
-    category: "Réseaux Sociaux",
-    badge: "Créateurs",
-    description: "Design épuré et contemporain pour réseaux sociaux, créateurs de contenu et photographes.",
+    category: "Social Media",
+    badge: "Creators",
+    description: "Refined contemporary layout for social networks, content creators, and photographers.",
     themeId: "universal-azure",
     screenshot: "/screenshots/demos/sphere.png",
     state: {
@@ -295,7 +295,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
       fontId: "template-default",
       connectedCanvas: true,
       locales: ["en", "fr"],
-      locale: "fr",
+      locale: "en",
       device: "iphone",
       orientation: "portrait",
       slidesByDevice: {
@@ -353,13 +353,13 @@ export const DEMO_PRESETS: DemoPreset[] = [
     },
   },
 
-  // 5. AuraFit (Santé & Fitness)
+  // 5. AuraFit (Health & Fitness)
   {
     id: "aurafit",
     name: "AuraFit",
-    category: "Santé & Fitness",
-    badge: "Athlétique",
-    description: "Contraste noir et néon pour le suivi d'activité, anneaux de progression et biométrie sportive.",
+    category: "Health & Fitness",
+    badge: "Athletic",
+    description: "Bold dark mode and neon accents for activity tracking, fitness rings, and biometrics.",
     themeId: "neon-athletic-night",
     screenshot: "/screenshots/demos/aurafit.png",
     state: {
@@ -369,7 +369,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
       fontId: "template-default",
       connectedCanvas: false,
       locales: ["en", "fr"],
-      locale: "fr",
+      locale: "en",
       device: "iphone",
       orientation: "portrait",
       slidesByDevice: {
@@ -426,13 +426,13 @@ export const DEMO_PRESETS: DemoPreset[] = [
     },
   },
 
-  // 6. LuxeShop (Mode & Luxe)
+  // 6. LuxeShop (Fashion & Luxury)
   {
     id: "luxeshop",
     name: "LuxeShop",
-    category: "E-commerce & Luxe",
-    badge: "Minimaliste",
-    description: "Typographie éditoriale raffinée et mise en valeur minimaliste pour la mode et le luxe.",
+    category: "E-Commerce & Luxury",
+    badge: "Minimalist",
+    description: "Sophisticated editorial typography and minimalist presentation for fashion and luxury retail.",
     themeId: "clean-light",
     screenshot: "/screenshots/demos/luxeshop.png",
     state: {
@@ -442,7 +442,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
       fontId: "template-serif",
       connectedCanvas: false,
       locales: ["en", "fr"],
-      locale: "fr",
+      locale: "en",
       device: "iphone",
       orientation: "portrait",
       slidesByDevice: {

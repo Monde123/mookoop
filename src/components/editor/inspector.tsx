@@ -311,19 +311,19 @@ export function Inspector({
         {isFeatureGraphic && (
           <div className="space-y-3.5 pt-2 border-t">
             <div className="space-y-1.5">
-              <Label className="text-xs font-semibold">Disposition de la bannière</Label>
+              <Label className="text-xs font-semibold">Banner layout</Label>
               <Select
                 value={slide.featureLayout || "split"}
                 onValueChange={(val: any) => onChange({ featureLayout: val })}
               >
                 <SelectTrigger className="h-8 text-xs">
-                  <SelectValue placeholder="Disposition" />
+                  <SelectValue placeholder="Layout" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="split">Standard Play Store (Smartphone à droite + Texte)</SelectItem>
-                  <SelectItem value="centered">Centré Majestic (Logo au centre + Halo lumineux)</SelectItem>
-                  <SelectItem value="two-devices">Duo Perspectives (2 Smartphones en vitrine)</SelectItem>
-                  <SelectItem value="minimal">Épuré Minimal (Texte + Icône seule)</SelectItem>
+                  <SelectItem value="split">Standard Play Store (Device on Right + Text)</SelectItem>
+                  <SelectItem value="centered">Centered Majestic (Logo at Center + Glow)</SelectItem>
+                  <SelectItem value="two-devices">Duo Perspective (2 Angled Devices)</SelectItem>
+                  <SelectItem value="minimal">Minimal (Text + App Icon)</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -331,9 +331,9 @@ export function Inspector({
             {(slide.featureLayout === "split" || slide.featureLayout === "two-devices" || !slide.featureLayout) && (
               <div className="space-y-3">
                 <div className="space-y-1.5">
-                  <Label className="text-xs font-semibold">Capture du smartphone</Label>
+                  <Label className="text-xs font-semibold">Device screenshot</Label>
                   <ScreenshotPicker
-                    label="Capture d'écran"
+                    label="Screenshot"
                     value={slide.screenshot || ""}
                     locale={locale}
                     onChange={(v) => onChange({ screenshot: v })}
@@ -342,9 +342,9 @@ export function Inspector({
 
                 {slide.featureLayout === "two-devices" && (
                   <div className="space-y-1.5">
-                    <Label className="text-xs font-semibold">Seconde capture (fond)</Label>
+                    <Label className="text-xs font-semibold">Secondary screenshot (Background)</Label>
                     <ScreenshotPicker
-                      label="Seconde capture"
+                      label="Secondary screenshot"
                       value={slide.screenshotSecondary || ""}
                       locale={locale}
                       onChange={(v) => onChange({ screenshotSecondary: v })}
@@ -354,12 +354,12 @@ export function Inspector({
 
                 <div className="space-y-1 rounded-md border bg-muted/20 p-2.5">
                   <div className="flex items-center justify-between text-xs">
-                    <Label className="text-[11px] text-muted-foreground">Taille du smartphone</Label>
+                    <Label className="text-[11px] text-muted-foreground">Device scale</Label>
                     <div className="flex items-center gap-1">
                       {phoneScalePct !== 100 && (
                         <ResetButton
                           visible={phoneScalePct !== 100}
-                          label="Réinitialiser la taille à 100%"
+                          label="Reset scale to 100%"
                           onClick={handleResetPhoneScale}
                         />
                       )}
@@ -379,7 +379,7 @@ export function Inspector({
 
                 <div className="space-y-1 rounded-md border bg-muted/20 p-2.5">
                   <div className="flex items-center justify-between text-xs">
-                    <Label className="text-[11px] text-muted-foreground">Inclinaison du smartphone</Label>
+                    <Label className="text-[11px] text-muted-foreground">Device 3D tilt</Label>
                     <span className="text-[11px] tabular-nums font-mono">{slide.featureTilt ?? -6}°</span>
                   </div>
                   <input
@@ -396,10 +396,10 @@ export function Inspector({
             )}
 
             <div className="space-y-1.5 pt-1">
-              <Label className="text-xs font-semibold">Icône de l'application</Label>
-              <ScreenshotPicker label="Icône (partagée avec toutes les bannières)" value={appIcon || ""} onChange={onAppIconChange} />
+              <Label className="text-xs font-semibold">App icon</Label>
+              <ScreenshotPicker label="App icon (shared across all banners)" value={appIcon || ""} onChange={onAppIconChange} />
               <p className="text-[11px] leading-relaxed text-muted-foreground">
-                Affichée à côté du nom de l&apos;application. Laissez vide pour utiliser l&apos;initiale.
+                Displayed next to the app name. Leave blank to use the initial.
               </p>
             </div>
           </div>
@@ -832,11 +832,11 @@ function ActiveElementPanel({
       {activeId === "caption" && (
         <div className="space-y-1.5 rounded-lg border border-border/60 bg-white p-2">
           <div className="flex items-center justify-between">
-            <Label className="text-[11px] font-medium text-muted-foreground">Alignement du titre</Label>
+            <Label className="text-[11px] font-medium text-muted-foreground">Headline alignment</Label>
             {captionAlign && (
               <ResetButton
                 visible={!!captionAlign}
-                label="Rétablir l'alignement par défaut"
+                label="Reset alignment to default"
                 onClick={() => onCaptionAlignChange?.(undefined)}
               />
             )}
@@ -846,7 +846,7 @@ function ActiveElementPanel({
               disabled={false}
               active={captionAlign === "left"}
               onClick={() => onCaptionAlignChange?.("left")}
-              label="Aligner à gauche"
+              label="Align left"
             >
               <AlignLeft className="h-3.5 w-3.5" />
             </LayerButton>
@@ -854,7 +854,7 @@ function ActiveElementPanel({
               disabled={false}
               active={captionAlign === "center" || (!captionAlign && (isFeatureGraphic ? false : true))}
               onClick={() => onCaptionAlignChange?.("center")}
-              label="Centrer"
+              label="Center"
             >
               <AlignCenter className="h-3.5 w-3.5" />
             </LayerButton>
@@ -862,7 +862,7 @@ function ActiveElementPanel({
               disabled={false}
               active={captionAlign === "right"}
               onClick={() => onCaptionAlignChange?.("right")}
-              label="Aligner à droite"
+              label="Align right"
             >
               <AlignRight className="h-3.5 w-3.5" />
             </LayerButton>

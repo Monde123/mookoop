@@ -16,19 +16,19 @@ export const metadata: Metadata = {
     canonical: "https://mookoop.studio",
   },
   title: {
-    default: "mookoop — Studio Open-Source de Mockups App Store & Google Play",
+    default: "mookoop — Open-Source App Store & Google Play Mockup Studio",
     template: "%s — mookoop",
   },
   description:
-    "Concevez, personnalisez et exportez vos captures d'écran officielles et bannières Feature Graphic pour iOS et Android en haute définition. 100% gratuit, sans inscription, respectueux de votre vie privée.",
+    "Design, customize, and export pixel-perfect App Store screenshots and Google Play Feature Graphic banners. 100% free, client-side, zero cloud tracking.",
   keywords: [
     "mookoop",
     "mookoop studio",
     "mockup app store",
     "google play feature graphic generator",
     "app store screenshot generator",
-    "générateur capture d'écran store",
-    "bannière google play 1024x500",
+    "store screenshot generator",
+    "google play 1024x500 banner",
     "app mockups studio",
     "iphone bezels generator",
     "open source screenshot editor",
@@ -41,20 +41,20 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "mookoop — Studio Open-Source de Mockups App Store & Google Play",
+    title: "mookoop — Open-Source App Store & Google Play Mockup Studio",
     description:
-      "Concevez, personnalisez et exportez vos captures d'écran officielles et bannières Feature Graphic pour iOS et Android.",
+      "Design, customize, and export pixel-perfect App Store screenshots and Google Play Feature Graphic banners.",
     url: "https://mookoop.studio",
     siteName: "mookoop",
-    locale: "fr_FR",
-    alternateLocale: ["en_US"],
+    locale: "en_US",
+    alternateLocale: ["fr_FR"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "mookoop — Studio Open-Source de Mockups App Store & Google Play",
+    title: "mookoop — Open-Source App Store & Google Play Mockup Studio",
     description:
-      "Concevez, personnalisez et exportez vos captures d'écran officielles et bannières Feature Graphic pour iOS et Android.",
+      "Design, customize, and export pixel-perfect App Store screenshots and Google Play Feature Graphic banners.",
   },
   robots: {
     index: true,
@@ -80,19 +80,19 @@ const jsonLd = {
       name: "mookoop",
       url: "https://mookoop.studio",
       description:
-        "Studio open-source de génération de captures d'écran et bannières officielles pour App Store et Google Play.",
+        "Open-source interactive canvas studio for App Store screenshots and Google Play Feature Graphic banners.",
       applicationCategory: "DesignApplication",
       operatingSystem: "Web",
       offers: {
         "@type": "Offer",
         price: "0",
-        priceCurrency: "EUR",
+        priceCurrency: "USD",
       },
       featureList: [
-        "Export PNG 24-bit opaque sans canal alpha",
-        "Bannières Feature Graphic Google Play 1024x500 interactives",
-        "Cadres réels Apple et Android haute fidélité",
-        "Persistance privée locale sans base de données externe",
+        "Opaque 24-bit RGB PNG export with zero alpha channel",
+        "Interactive Google Play 1024x500 Feature Graphic studio with 3D tilt",
+        "Official Apple and Android hardware bezels",
+        "Zero-cloud private local storage and instant export",
       ],
     },
     {
@@ -100,26 +100,26 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "Qu'est-ce que mookoop ?",
+          name: "What is mookoop?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "mookoop est un studio en ligne gratuit et open-source conçu pour créer des captures d'écran officielles et des bannières Feature Graphic 1024x500 pour App Store et Google Play.",
+            text: "mookoop is a free, open-source online studio built to design official App Store screenshots and 1024x500 Google Play Feature Graphic banners directly in your browser.",
           },
         },
         {
           "@type": "Question",
-          name: "Pourquoi mookoop garantit-il l'absence de canal alpha ?",
+          name: "Why does mookoop guarantee zero alpha channel?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "App Store Connect et Google Play Console rejettent automatiquement les captures d'écran contenant un canal alpha de transparence. mookoop exporte nativement des fichiers PNG 24-bit opaques.",
+            text: "App Store Connect and Google Play Console automatically reject screenshots with transparency or an alpha channel. mookoop natively exports compliant, opaque 24-bit RGB PNGs.",
           },
         },
         {
           "@type": "Question",
-          name: "Mes images ou maquettes sont-elles envoyées sur un serveur ?",
+          name: "Are my screenshots or designs uploaded to external servers?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Non. Toute la manipulation, le rendu graphique et la sauvegarde s'effectuent localement dans le navigateur de l'utilisateur pour une confidentialité totale.",
+            text: "No. All image processing, canvas manipulation, and file downloads execute entirely client-side inside your browser for total privacy.",
           },
         },
       ],
